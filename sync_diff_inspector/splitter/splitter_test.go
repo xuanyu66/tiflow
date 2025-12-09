@@ -957,22 +957,22 @@ func TestBucketSpliterHint(t *testing.T) {
 	testCases := []struct {
 		tableSQL      string
 		indexCount    int
-		expectColumns []ast.CIStr
+		expectColumns []pmodel.NewCIStr
 	}{
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, primary key(`a`, `b`), unique key i1(`c`))",
 			0,
-			[]ast.CIStr{ast.NewCIStr("a"), ast.NewCIStr("b")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("a"), pmodel.NewCIStr("b")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, unique key i1(`c`))",
 			0,
-			[]ast.CIStr{ast.NewCIStr("c")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("c")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, key i2(`b`))",
 			1,
-			[]ast.CIStr{ast.NewCIStr("b")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("b")},
 		},
 	}
 
@@ -1003,23 +1003,23 @@ func TestRandomSpliterHint(t *testing.T) {
 
 	testCases := []struct {
 		tableSQL      string
-		expectColumns []ast.CIStr
+		expectColumns []pmodel.NewCIStr
 	}{
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, primary key(`a`, `b`), unique key i1(`c`))",
-			[]ast.CIStr{ast.NewCIStr("a"), ast.NewCIStr("b")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("a"), pmodel.NewCIStr("b")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, unique key i1(`c`), key i2(`b`))",
-			[]ast.CIStr{ast.NewCIStr("c")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("c")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, key i2(`b`))",
-			[]ast.CIStr{ast.NewCIStr("b")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("b")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int, primary key(`b`, `a`), unique key i1(`c`))",
-			[]ast.CIStr{ast.NewCIStr("b"), ast.NewCIStr("a")},
+			[]pmodel.NewCIStr{pmodel.NewCIStr("b"), pmodel.NewCIStr("a")},
 		},
 		{
 			"create table `test`.`test`(`a` int, `b` int, `c` int)",

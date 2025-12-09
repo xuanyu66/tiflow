@@ -18,7 +18,6 @@ import (
 
 	"github.com/pingcap/log"
 	"github.com/pingcap/tidb/pkg/kv"
-	"github.com/pingcap/tidb/pkg/meta/metadef"
 	"github.com/pingcap/tidb/pkg/tablecodec"
 	"github.com/pingcap/tidb/pkg/util/codec"
 	"github.com/pingcap/tiflow/cdc/processor/tablepb"
@@ -28,7 +27,7 @@ import (
 
 const (
 	// JobTableID is the id of `tidb_ddl_job`.
-	JobTableID = metadef.TiDBDDLJobTableID
+	JobTableID = 0x0000FFFFFFFFFFFF - 1
 )
 
 // UpperBoundKey represents the maximum value.

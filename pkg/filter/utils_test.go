@@ -16,7 +16,7 @@ package filter
 import (
 	"testing"
 
-	"github.com/pingcap/tidb/pkg/meta/metadef"
+	"github.com/pingcap/tidb/pkg/util"
 	tifilter "github.com/pingcap/tidb/pkg/util/filter"
 	"github.com/pingcap/tiflow/pkg/config"
 	"github.com/stretchr/testify/require"
@@ -32,13 +32,13 @@ func TestIsSchema(t *testing.T) {
 		{"test", false},
 		{"SYS", true},
 		{"MYSQL", true},
-		{metadef.InformationSchemaName.O, true},
+		{util.InformationSchemaName.O, true},
 		{tifilter.InspectionSchemaName, true},
-		{metadef.PerformanceSchemaName.O, true},
-		{metadef.MetricSchemaName.O, true},
-		{metadef.InformationSchemaName.L, true},
-		{metadef.PerformanceSchemaName.L, true},
-		{metadef.MetricSchemaName.L, true},
+		{util.PerformanceSchemaName.O, true},
+		{util.MetricSchemaName.O, true},
+		{util.InformationSchemaName.L, true},
+		{util.PerformanceSchemaName.L, true},
+		{util.MetricSchemaName.L, true},
 		{TiCDCSystemSchema, true},
 	}
 	for _, c := range cases {

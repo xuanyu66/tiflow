@@ -36,7 +36,7 @@ CREATE TABLE t (
 	p := parser.New()
 	node, err := p.ParseOneStmt(createSQL, "", "")
 	require.NoError(t, err)
-	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 	require.Len(t, ti.Indices, 1)
 	idx := ti.Indices[0]
@@ -60,7 +60,7 @@ CREATE TABLE t (
 )`
 	node, err = p.ParseOneStmt(targetCreateSQL, "", "")
 	require.NoError(t, err)
-	targetTI, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	targetTI, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 	require.Len(t, targetTI.Indices, 2)
 	targetIdx := targetTI.Indices[0]
@@ -97,7 +97,7 @@ CREATE TABLE t (
 )`
 	node, err = p.ParseOneStmt(targetCreateSQL, "", "")
 	require.NoError(t, err)
-	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 	// PKIsHandle has no entry in Indices
 	require.Len(t, targetTI.Indices, 0)
@@ -115,7 +115,7 @@ CREATE TABLE t (
 )`
 	node, err = p.ParseOneStmt(targetCreateSQL, "", "")
 	require.NoError(t, err)
-	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 	// PKIsHandle has no entry in Indices
 	require.Len(t, targetTI.Indices, 0)
@@ -135,7 +135,7 @@ CREATE TABLE t (
 )`
 	node, err = p.ParseOneStmt(targetCreateSQL, "", "")
 	require.NoError(t, err)
-	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	targetTI, err = ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 
 	handle = GetWhereHandle(ti, targetTI)
@@ -162,7 +162,7 @@ CREATE TABLE t (
 	p := parser.New()
 	node, err := p.ParseOneStmt(createSQL, "", "")
 	require.NoError(t, err)
-	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 	require.Len(t, ti.Indices, 4)
 
@@ -198,7 +198,7 @@ CREATE TABLE t (
 	p := parser.New()
 	node, err := p.ParseOneStmt(createSQL, "", "")
 	require.NoError(t, err)
-	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt))
+	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), node.(*ast.CreateTableStmt)), nil)
 	require.NoError(t, err)
 
 	handle := GetWhereHandle(ti, ti)

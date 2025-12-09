@@ -95,8 +95,8 @@ func TestGetTableByDML(t *testing.T) {
 func TestTableNameResultSet(t *testing.T) {
 	rs := &ast.TableSource{
 		Source: &ast.TableName{
-			Schema: ast.NewCIStr("test"),
-			Name:   ast.NewCIStr("t1"),
+			Schema: pmodel.NewCIStr("test"),
+			Name:   pmodel.NewCIStr("t1"),
 		},
 	}
 	table, err := tableNameResultSet(rs)

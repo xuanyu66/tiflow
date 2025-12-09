@@ -798,7 +798,7 @@ func (g *shardGroup) showTables() map[metadata.SourceTable]ShardTable {
 func genCmpTable(createStmt string) schemacmp.Table {
 	p := parser.New()
 	stmtNode, _ := p.ParseOneStmt(createStmt, "", "")
-	ti, _ := ddl.BuildTableInfoFromAST(metabuild.NewContext(), stmtNode.(*ast.CreateTableStmt))
+	ti, _ := ddl.BuildTableInfoFromAST(metabuild.NewContext(), stmtNode.(*ast.CreateTableStmt), nil)
 	ti.State = model.StatePublic
 	return schemacmp.Encode(ti)
 }

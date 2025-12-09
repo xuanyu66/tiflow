@@ -44,7 +44,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/tikv/client-go/v2/oracle"
 	pd "github.com/tikv/pd/client"
-	pdopt "github.com/tikv/pd/client/opt"
 	"golang.org/x/time/rate"
 )
 
@@ -63,23 +62,23 @@ var _ gc.Manager = (*mockManager)(nil)
 // newOwner4Test creates a new Owner for test
 func newOwner4Test(
 	newDDLPuller func(
-		up *upstream.Upstream,
-		startTs uint64,
-		changefeed model.ChangeFeedID,
-		schemaStorage entry.SchemaStorage,
-		filter filter.Filter,
-	) puller.DDLPuller,
+	up *upstream.Upstream,
+	startTs uint64,
+	changefeed model.ChangeFeedID,
+	schemaStorage entry.SchemaStorage,
+	filter filter.Filter,
+) puller.DDLPuller,
 	newSink func(model.ChangeFeedID, *model.ChangeFeedInfo, func(error), func(error)) DDLSink,
 	newScheduler func(
-		ctx context.Context, id model.ChangeFeedID,
-		up *upstream.Upstream, changefeedEpoch uint64,
-		cfg *config.SchedulerConfig, redoMetaManager redo.MetaManager,
-		globalVars *vars.GlobalVars,
-	) (scheduler.Scheduler, error),
+	ctx context.Context, id model.ChangeFeedID,
+	up *upstream.Upstream, changefeedEpoch uint64,
+	cfg *config.SchedulerConfig, redoMetaManager redo.MetaManager,
+	globalVars *vars.GlobalVars,
+) (scheduler.Scheduler, error),
 	newDownstreamObserver func(
-		ctx context.Context, changefeedID model.ChangeFeedID, sinkURIStr string, replCfg *config.ReplicaConfig,
-		opts ...observer.NewObserverOption,
-	) (observer.Observer, error),
+	ctx context.Context, changefeedID model.ChangeFeedID, sinkURIStr string, replCfg *config.ReplicaConfig,
+	opts ...observer.NewObserverOption,
+) (observer.Observer, error),
 	pdClient pd.Client,
 	globalVars *vars.GlobalVars,
 ) Owner {
@@ -524,7 +523,7 @@ func TestHandleDrainCapturesSchedulerNotReady(t *testing.T) {
 
 	// check store version failed.
 	pdClient.GetAllStoresFunc = func(
-		ctx context.Context, opts ...pdopt.GetStoreOption,
+		ctx context.Context, opts ...pd.GetStoreOption,
 	) ([]*metapb.Store, error) {
 		return nil, errors.New("store version check failed")
 	}
@@ -533,7 +532,7 @@ func TestHandleDrainCapturesSchedulerNotReady(t *testing.T) {
 	require.Error(t, <-done)
 
 	pdClient.GetAllStoresFunc = func(
-		ctx context.Context, opts ...pdopt.GetStoreOption,
+		ctx context.Context, opts ...pd.GetStoreOption,
 	) ([]*metapb.Store, error) {
 		return nil, nil
 	}

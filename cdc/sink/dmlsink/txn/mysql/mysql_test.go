@@ -1698,7 +1698,7 @@ func TestBackendGenUpdateSQL(t *testing.T) {
 	createSQL := "CREATE TABLE tb1 (id INT PRIMARY KEY, name varchar(20))"
 	stmt, err := parser.New().ParseOneStmt(createSQL, "", "")
 	require.NoError(t, err)
-	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), stmt.(*ast.CreateTableStmt))
+	ti, err := ddl.BuildTableInfoFromAST(metabuild.NewContext(), stmt.(*ast.CreateTableStmt), nil)
 	require.NoError(t, err)
 
 	row1 := sqlmodel.NewRowChange(table, table, []any{1, "a"}, []any{1, "aa"}, ti, ti, nil)

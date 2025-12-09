@@ -391,7 +391,7 @@ func (s *Server) Run(ctx context.Context) error {
 			zap.Uint64("threshold", threshold))
 		gctuner.EnableGOGCTuner.Store(true)
 		gctuner.SetMinGCPercent(20)
-		gctuner.Tuning(threshold)
+		gctuner.Tuning(uint32(threshold))
 	}
 
 	wg, ctx := errgroup.WithContext(ctx)

@@ -495,7 +495,7 @@ create table t (
 
 	stmt, err := parseSQL(tableStr)
 	require.NoError(t, err)
-	tableInfo, err := ddl2.BuildTableInfoFromAST(metabuild.NewContext(), stmt.(*ast.CreateTableStmt))
+	tableInfo, err := ddl2.BuildTableInfoFromAST(metabuild.NewContext(), stmt.(*ast.CreateTableStmt), nil)
 	require.NoError(t, err)
 
 	for i, c := range cases {

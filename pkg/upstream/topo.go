@@ -22,7 +22,7 @@ import (
 	"github.com/pingcap/log"
 	"github.com/pingcap/tidb-dashboard/util/distro"
 	"github.com/pingcap/tidb-dashboard/util/netutil"
-	"github.com/pingcap/tidb/pkg/domain/serverinfo"
+	"github.com/pingcap/tidb/pkg/domain/infosync"
 	"github.com/pingcap/tiflow/pkg/errors"
 	clientv3 "go.etcd.io/etcd/client/v3"
 	"go.uber.org/zap"
@@ -33,8 +33,8 @@ const (
 	topologyTiCDC = "/topology/ticdc/%s/%s"
 	// topologyTiDB is /topology/tidb/{ip:port}.
 	// Refer to https://github.com/pingcap/tidb/blob/9695b09e847c/pkg/domain/serverinfo/info.go#L36-L37
-	topologyTiDB    = serverinfo.TopologyInformationPath
-	topologyTiDBTTL = serverinfo.TopologySessionTTL
+	topologyTiDB    = infosync.TopologyInformationPath
+	topologyTiDBTTL = infosync.TopologySessionTTL
 	// defaultTimeout is the default timeout for etcd and mysql operations.
 	defaultTimeout = time.Second * 2
 )

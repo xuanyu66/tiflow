@@ -478,7 +478,7 @@ func (c *Checker) Init(ctx context.Context) (err error) {
 		pdClient := pdhttp.NewClient(
 			"dm-check", []string{lCfg.TiDB.PdAddr}, opts...)
 
-		targetInfoGetter, err := importer.NewTargetInfoGetterImpl(lCfg, targetDB, pdClient)
+		targetInfoGetter, err := importer.NewTargetInfoGetterImpl(lCfg, targetDB, pdClient, nil)
 		if err != nil {
 			return err
 		}
@@ -506,7 +506,6 @@ func (c *Checker) Init(ctx context.Context) (err error) {
 			newLightningPrecheckAdaptor(targetInfoGetter, info),
 			cpdb,
 			pdClient,
-			targetDB,
 		)
 
 		if _, ok := c.checkingItems[config.LightningFreeSpaceChecking]; ok {
